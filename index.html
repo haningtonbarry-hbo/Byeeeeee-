@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bye Shantel 💙</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #0b1f3a; /* Dark Blue */
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+        text-align: center;
+        color: white;
+    }
+
+    h1 {
+        margin-top: 100px;
+        font-size: 3em;
+        animation: fadeIn 3s ease-in-out;
+    }
+
+    p {
+        font-size: 1.5em;
+        margin-top: 20px;
+        animation: fadeIn 4s ease-in-out;
+    }
+
+    button {
+        margin-top: 40px;
+        padding: 15px 30px;
+        font-size: 1.2em;
+        border: none;
+        border-radius: 30px;
+        background-color: #ff4d6d;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+    button:hover {
+        background-color: #ff1e4d;
+        transform: scale(1.1);
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating emojis */
+    .floating {
+        position: absolute;
+        font-size: 2rem;
+        animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+        from {
+            transform: translateY(100vh);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-10vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Bye Shantel (Hermosa) 💙</h1>
+
+<p>Just know that I really love you a lot ♥️</p>
+
+<button onclick="showMessage()">Click for a Sweet Hug 🤗</button>
+
+<script>
+function showMessage() {
+    alert("Sending you the warmest hugs 🤗 and the sweetest kisses 💋. Always remember you are loved!");
+}
+
+// Create floating hugs and kisses
+function createFloatingEmoji() {
+    const emoji = document.createElement("div");
+    emoji.classList.add("floating");
+    emoji.innerHTML = Math.random() > 0.5 ? "🤗" : "💋";
+    emoji.style.left = Math.random() * 100 + "vw";
+    emoji.style.animationDuration = (3 + Math.random() * 5) + "s";
+    document.body.appendChild(emoji);
+
+    setTimeout(() => {
+        emoji.remove();
+    }, 8000);
+}
+
+setInterval(createFloatingEmoji, 500);
+</script>
+
+</body>
+</html>
